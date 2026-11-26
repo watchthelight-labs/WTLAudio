@@ -56,6 +56,7 @@ Check with `kmutil showloaded | grep VoodooHDA` and `system_profiler SPAudioData
 
 - [VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) (Slice, chris1111 and contributors, BSD-2-Clause), based on FreeBSD `snd_hda`.
 - [AppleALC](https://github.com/acidanthera/AppleALC) (acidanthera): the ALC257 layout 18 pin configuration VoodooHDA ships.
+- [VoodooHDA-SOF](https://github.com/new-green/VoodooHDA-SOF) (new-green, BSD-2-Clause): a VoodooHDA fork that boots Sound Open Firmware to get the internal microphone on Alder Lake-P. Read as a lead for the microphone we lack; nothing from it is used here.
 
 ## Licence
 
