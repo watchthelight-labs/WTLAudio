@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: the class match and the probe score 100000 belong to upstream's HDMI personality, not to the main one, and the patch has 4 hunks. The build itself is unchanged.
+
 ## 3.7.0-legion.1 (2026-10-17)
 
 - First published version of the patch and build script. The built kext has been the audio driver on a Legion 5 15IAX10 running macOS 26.7.1 since 2026-10-16: internal speakers and volume working, internal microphone detected.

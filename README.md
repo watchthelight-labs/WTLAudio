@@ -16,13 +16,13 @@ On macOS Sequoia the same codec works with AppleALC 1.9.8 and `alcid=18`; this i
 
 ## What the patch does
 
-`legion.patch`, 3 hunks against `tranc/VoodooHDADevice.cpp`:
+`legion.patch`, 4 hunks (3 changes) against `tranc/VoodooHDADevice.cpp`:
 
 1. A nonzero `LayoutId` in the kext's own personality wins over the `layout-id` PCI property. OpenCore and AppleALC set `layout-id` for AppleHDA (7 on this laptop), which is not a VoodooHDA pin-config layout; with this, the personality's `LayoutId 18` (the AppleALC pin configuration for `10EC0257` layout 18, which VoodooHDA carries in `AppleALCPinConfigs.cpp`) is used.
 2. A bound check in `audioCtlOssMixerSet` and `changeSliderValue`: the slider number comes from the user client (0 to 255) and indexed `left[]` / `right[]` arrays of 25 entries with no check, a kernel out-of-bounds write reachable from any process that opens the user client.
 3. A null check on `engine->mChannel` in `setMath`.
 
-The build script also edits the Info.plist: `IOPCIMatch 0x7f508086` instead of the class match (which would also grab the NVIDIA and iGPU HDMI audio functions with a probe score above Apple's driver), the HDMI personality removed, `LayoutId 18`.
+The build script also edits the Info.plist: the upstream HDMI personality is removed (its class match would also grab the NVIDIA and iGPU HDMI audio functions with a probe score above Apple's driver), the main personality matches `IOPCIMatch 0x7f508086` instead of its name `HDAS`, and `LayoutId 18` is set.
 
 ## What it can't do
 
