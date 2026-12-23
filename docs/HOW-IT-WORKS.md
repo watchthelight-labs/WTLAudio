@@ -23,7 +23,7 @@ VoodooHDA is a port of FreeBSD's `snd_hda` to IOKit, maintained by the Clover te
 
 ## The Info.plist edits
 
-Upstream's `VoodooHDA` personality matches any PCI multimedia device (`IOPCIClassMatch 0x04000000&0xfffc0000`) with a probe score of 100000, which beats Apple's AppleGFXHDA on the NVIDIA and iGPU HDMI audio functions too. The build script replaces that with `IOPCIMatch 0x7f508086` (the Arrow Lake-HX HDA controller only), deletes the separate HDMI personality, and sets `LayoutId 18`.
+Upstream's Info-LE.plist has two personalities. `VoodooHDA` matches only by name (`IONameMatch HDAS`) and has no probe score. `VoodooHDA-HDMI` matches any PCI multimedia device (`IOPCIClassMatch 0x04000000&0xfffc0000`) with a probe score of 100000, which beats Apple's AppleGFXHDA on the NVIDIA and iGPU HDMI audio functions too. The build script deletes the HDMI personality, deletes the name match of `VoodooHDA`, adds `IOPCIMatch 0x7f508086` (the Arrow Lake-HX HDA controller only) and sets `LayoutId 18`. The one personality left has no probe score.
 
 ## Build and provenance
 
